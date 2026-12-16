@@ -14,14 +14,34 @@ The extension registers the reporter controller when the console application sta
 
 ## Configure
 
-Set these variables in the console process environment or in a .env file already loaded by your Yii console entry script.
+The console commands automatically read `.env` from the parent of Yii's vendor directory. No changes to the console entry script are required.
 
 ```dotenv
 PROJECT_REPORTER_URL=https://dashboard.example.com/api/reports/submit?id=123
-PROJECT_REPORTER_TOKEN=
+PROJECT_REPORTER_TOKEN=replace_with_your_token
 ```
 
-Use the token alone without the Bearer prefix. Keep it private. The default project root is the parent of Yii's vendor directory. Set `PROJECT_REPORTER_ROOT` to an absolute path for a different layout. For trusted development networks only, `PROJECT_REPORTER_ALLOW_HTTP=1` permits plain HTTP, which sends the token in cleartext.
+Alternatively, include this entry in the console application's params array (`Yii::$app->params`).
+
+```php
+return [
+    'projectReporter' => [
+        'url' => 'https://dashboard.example.com/api/reports/submit?id=123',
+        'token' => 'replace_with_your_token',
+    ],
+];
+```
+
+Each setting uses the first non-null value from Yii params, `$_ENV`, `getenv()` and finally the project `.env` file. For example, set only `url` in params and keep the token in `.env`. Empty strings and `false` override lower-priority values. Keep the token private and omit the Bearer prefix.
+
+| Yii key under `projectReporter` | Environment variable | Purpose |
+| --- | --- | --- |
+| `url` | `PROJECT_REPORTER_URL` | Dashboard submission endpoint |
+| `token` | `PROJECT_REPORTER_TOKEN` | Project token |
+| `root` | `PROJECT_REPORTER_ROOT` | Absolute inventory path, defaults to the directory containing `vendor`. Changing it leaves the `.env` location unchanged. |
+| `allowHttp` | `PROJECT_REPORTER_ALLOW_HTTP` | Set to `true` in PHP or `1` in the environment only on trusted development networks. HTTP sends the token in cleartext. |
+| `queue` | `PROJECT_REPORTER_QUEUE` | Optional private writable directory for queued submissions |
+| `worker` | `PROJECT_REPORTER_WORKER` | Set to `true` in PHP or `1` in the environment to process queued submissions. Usually set only for the worker process. |
 
 ## Verify and schedule
 
