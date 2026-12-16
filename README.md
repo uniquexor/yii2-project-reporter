@@ -2,14 +2,12 @@
 
 Console integration for [Project Reporter](https://github.com/uniquexor/project-reporter). Requires PHP 8.1+, ext-curl and an existing Yii 2 application with the Yii Composer plugin enabled.
 
-## Install from GitHub
+## Install from Packagist
 
-Configure the two VCS repositories once in your application root. Composer resolves repositories from the root project.
+Run this command in your Yii application root. The [extension](https://packagist.org/packages/uniquexor/yii2-project-reporter) pulls in the core package automatically.
 
 ```sh
-composer config repositories.project-reporter vcs https://github.com/uniquexor/project-reporter
-composer config repositories.yii2-project-reporter vcs https://github.com/uniquexor/yii2-project-reporter
-composer require "uniquexor/yii2-project-reporter:^0.1"
+composer require uniquexor/yii2-project-reporter
 ```
 
 The extension registers the reporter controller when the console application starts. It keeps existing controller mappings and does not register web routes, schedule jobs or run reports on page requests.
@@ -46,4 +44,4 @@ On Windows use Task Scheduler with php.exe as the program, `yii reporter/send` a
 
 ## Development
 
-To run the tests from this repository, first configure the core package using the first VCS command above and add your usual Yii 2 asset repository. Enable the trusted yiisoft/yii2-composer plugin. Run `composer install` and `composer test`.
+To run the tests from this repository, add your usual Yii 2 asset repository. Enable the trusted yiisoft/yii2-composer plugin. Run `composer install` and `composer test`.
